@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unduhan — Desa Ngawen</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .search-box {
+      display:flex; gap:.75rem; margin-bottom:2rem; flex-wrap:wrap;
+    }
+    .search-input {
+      flex:1; min-width:200px;
+      background:rgba(26,45,90,0.5);
+      border:1px solid rgba(168,85,247,0.25);
+      border-radius:10px; padding:10px 16px;
+      color:var(--white); font-size:.875rem; font-family:'Nunito',sans-serif;
+      outline:none; transition:border-color .25s;
+    }
+    .search-input:focus { border-color:var(--purple-light); }
+    .search-input::placeholder { color:var(--text-muted); }
+    .cat-label {
+      font-size:.72rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+      color:var(--purple-light); margin:2rem 0 .75rem;
+      padding-bottom:.5rem; border-bottom:1px solid rgba(168,85,247,0.2);
+    }
+    .badge {
+      font-size:.65rem; font-weight:700; text-transform:uppercase;
+      padding:2px 8px; border-radius:4px; margin-left:6px;
+    }
+    .badge-pdf { background:rgba(239,68,68,.2); color:#f87171; }
+    .badge-doc { background:rgba(59,130,246,.2); color:#60a5fa; }
+    .badge-xls { background:rgba(34,197,94,.2); color:#4ade80; }
+  </style>
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div class="loading-box">
+        <img src="assets/logo.png" alt="Logo Desa" class="loading-logo">
+
+        <h2>Desa Ngawen</h2>
+        <p>Memuat Halaman...</p>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+    </div>
+</div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <img src="assets/logo.png" alt="Logo Desa"  />
+    </div>
+    <div class="nav-title">
+      Desa Ngawen
+      <small>Kec. Ngawen · Klaten · Jawa Tengah</small>
+    </div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">🏠 Beranda</a>
+    <a href="profil.html">📋 Profil</a>
+    <a href="galeri.html">🖼️ Galeri</a>
+    <a href="unduhan.html" class="active">📥 Unduhan</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ===== RUNNING TEXT ===== -->
+<div class="running-text-wrapper" id="runningText">
+  <div class="running-text-track" id="runningTrack">
+    <span><strong>📢</strong> Selamat datang di Website Resmi Desa Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>🏛️</strong> Kecamatan Ngawen · Kabupaten Klaten · Jawa Tengah</span>
+    <span class="sep">✦</span>
+    <span><strong>📅</strong> 01 Jun 2026 — Upacara Hari Lahir Pancasila di Kecamatan Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>📋</strong> Pelayanan administrasi desa buka Senin–Jumat pukul 08.00–15.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>🌾</strong> Program pendampingan UMKM dan petani desa kini tersedia</span>
+    <span class="sep">✦</span>
+    <span><strong>🏥</strong> Jadwal Posyandu: setiap Rabu minggu ke-2, pukul 09.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>📢</strong> Selamat datang di Website Resmi Desa Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>🏛️</strong> Kecamatan Ngawen · Kabupaten Klaten · Jawa Tengah</span>
+    <span class="sep">✦</span>
+    <span><strong>📅</strong> 01 Jun 2026 — Upacara Hari Lahir Pancasila di Kecamatan Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>📋</strong> Pelayanan administrasi desa buka Senin–Jumat pukul 08.00–15.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>🌾</strong> Program pendampingan UMKM dan petani desa kini tersedia</span>
+    <span class="sep">✦</span>
+    <span><strong>🏥</strong> Jadwal Posyandu: setiap Rabu minggu ke-2, pukul 09.00 WIB</span>
+    <span class="sep">✦</span>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1>Pusat <span>Unduhan</span></h1>
+  <p>Dokumen dan formulir resmi Pemerintah Desa Ngawen</p>
+</div>
+
+<div style="background: linear-gradient(180deg, #12103a 0%, #0f1b3d 100%);">
+<section class="content">
+
+  <!-- Search -->
+  <div class="search-box">
+    <input class="search-input" id="searchInput" type="text" placeholder="🔍 Cari dokumen...">
+  </div>
+
+  <div class="cat-label">📝 Formulir Undangan</div>
+  <div class="dl-list" id="dlList">
+
+    <div class="dl-item" data-name="Formulir Undangan Kegiatan">
+    <div class="dl-info">
+        <div class="dl-icon">📄</div>
+        <div>
+            <div class="dl-name">
+                Formulir Undangan Kegiatan
+                <span class="badge badge-pdf">PDF</span>
+            </div>
+            <div class="dl-meta">
+                Format PDF · 48 KB · Diperbarui Juni 2026
+            </div>
+        </div>
+    </div>
+    <div class="download-actions">
+    <a class="dl-btn"
+       href="assets/surattt.pdf"
+       target="_blank">
+       👁 Lihat
+    </a>
+
+    <a class="dl-btn"
+       href="assets/surattt.pdf"
+       download>
+       ⬇ Unduh
+    </a>
+</div>
+</div>
+
+    <div class="cat-label">📝 Flyer</div>
+  <div class="dl-list" id="dlList">
+
+    <div class="dl-item" data-name="Formulir Undangan Kegiatan">
+    <div class="dl-info">
+        <div class="dl-icon">📄</div>
+        <div>
+            <div class="dl-name">
+                Formulir Flyer
+                <span class="badge badge-pdf">PDF</span>
+            </div>
+            <div class="dl-meta">
+                Format PDF · 48 KB · Diperbarui Juni 2026
+            </div>
+        </div>
+    </div>
+    <div class="download-actions">
+    <a class="dl-btn"
+       href="assets/flyer.pdf"
+       target="_blank">
+       👁 Lihat
+    </a>
+    <a class="dl-btn"
+       href="assets/flyer.pdf"
+       download>
+       ⬇ Unduh
+    </a>
+</div>
+</div>
+
+
+  <p style="color:var(--text-muted);font-size:.8rem;margin-top:2rem;padding:1rem;background:rgba(26,45,90,0.3);border-radius:10px;border-left:3px solid var(--purple-light)">
+    📌 <strong style="color:var(--white)">Catatan:</strong> File unduhan akan aktif setelah diunggah oleh admin desa. Hubungi kantor desa untuk mendapatkan dokumen yang diperlukan.
+  </p>
+
+</section>
+</div>
+
+<footer>
+  <strong>Desa Ngawen</strong> · Kec. Ngawen · Kab. Klaten · Jawa Tengah<br>
+  <span style="font-size:.72rem;opacity:.7">© 2026 Pemerintah Desa Ngawen. Hak Cipta Dilindungi.</span>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.dl-item').forEach(item => {
+      const name = item.dataset.name || '';
+      item.style.display = name.includes(q) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

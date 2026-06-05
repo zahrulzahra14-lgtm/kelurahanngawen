@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galeri — Desa Ngawen</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filter-bar { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+    .filter-btn {
+      padding:6px 16px; border-radius:20px; font-size:.8rem; font-weight:700;
+      border:1px solid rgba(168,85,247,0.3); background:transparent;
+      color:var(--text-muted); cursor:pointer; transition:all .25s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background:rgba(124,58,237,0.25); color:var(--purple-light);
+      border-color:var(--purple-light);
+    }
+    .lightbox {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88);
+      z-index:999; align-items:center; justify-content:center; padding:1rem;
+    }
+    .lightbox.open { display:flex; }
+    .lightbox-inner { position:relative; max-width:600px; width:100%; }
+    .lightbox-inner .gallery-img { height:360px; border-radius:16px; font-size:5rem; }
+    .lightbox-close {
+      position:absolute; top:-14px; right:-14px;
+      width:36px; height:36px; border-radius:50%;
+      background:var(--purple); color:white; border:none; font-size:1.1rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+    }
+    .lightbox-caption { margin-top:1rem; text-align:center; }
+    .lightbox-caption h3 { font-family:'Playfair Display',serif; }
+    .lightbox-caption p { color:var(--text-muted); font-size:.875rem; }
+  </style>
+  
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div class="loading-box">
+        <img src="assets/logo.png" alt="Logo Desa" class="loading-logo">
+
+        <h2>Desa Ngawen</h2>
+        <p>Memuat Halaman...</p>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+    </div>
+</div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <img src="assets/logo.png" alt="Logo Desa"  />
+    </div>
+    <div class="nav-title">
+      Desa Ngawen
+      <small>Kec. Ngawen · Klaten · Jawa Tengah</small>
+    </div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">🏠 Beranda</a>
+    <a href="profil.html">📋 Profil</a>
+    <a href="galeri.html" class="active">🖼️ Galeri</a>
+    <a href="unduhan.html">📥 Unduhan</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ===== RUNNING TEXT ===== -->
+<div class="running-text-wrapper" id="runningText">
+  <div class="running-text-track" id="runningTrack">
+    <span><strong>📢</strong> Selamat datang di Website Resmi Desa Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>🏛️</strong> Kecamatan Ngawen · Kabupaten Klaten · Jawa Tengah</span>
+    <span class="sep">✦</span>
+    <span><strong>📅</strong> 01 Jun 2026 — Upacara Hari Lahir Pancasila di Kecamatan Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>📋</strong> Pelayanan administrasi desa buka Senin–Jumat pukul 08.00–15.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>🌾</strong> Program pendampingan UMKM dan petani desa kini tersedia</span>
+    <span class="sep">✦</span>
+    <span><strong>🏥</strong> Jadwal Posyandu: setiap Rabu minggu ke-2, pukul 09.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>📢</strong> Selamat datang di Website Resmi Desa Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>🏛️</strong> Kecamatan Ngawen · Kabupaten Klaten · Jawa Tengah</span>
+    <span class="sep">✦</span>
+    <span><strong>📅</strong> 01 Jun 2026 — Upacara Hari Lahir Pancasila di Kecamatan Ngawen</span>
+    <span class="sep">✦</span>
+    <span><strong>📋</strong> Pelayanan administrasi desa buka Senin–Jumat pukul 08.00–15.00 WIB</span>
+    <span class="sep">✦</span>
+    <span><strong>🌾</strong> Program pendampingan UMKM dan petani desa kini tersedia</span>
+    <span class="sep">✦</span>
+    <span><strong>🏥</strong> Jadwal Posyandu: setiap Rabu minggu ke-2, pukul 09.00 WIB</span>
+    <span class="sep">✦</span>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1>Galeri <span>Foto</span></h1>
+  <p>Dokumentasi kegiatan dan potensi Desa Ngawen</p>
+</div>
+
+<div style="background: linear-gradient(180deg, #12103a 0%, #0f1b3d 100%);">
+<section class="content">
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="kegiatan">Kegiatan</button>
+    <button class="filter-btn" data-filter="infrastruktur">Infrastruktur</button>
+    <button class="filter-btn" data-filter="budaya">Budaya</button>
+    <button class="filter-btn" data-filter="alam">Alam & Pertanian</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+<!-- Kegiatan -->
+<div class="gallery-item" data-cat="kegiatan" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/masyarakat.jpg" alt="Musyawarah Desa">
+    </div>
+    <div class="gallery-caption">
+        <h4>Musyawarah Desa</h4>
+        <p>Rapat rutin pemerintah desa 2024</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-cat="kegiatan" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/posyandu.jpg" alt="Posyandu Balita">
+    </div>
+    <div class="gallery-caption">
+        <h4>Posyandu Balita</h4>
+        <p>Kegiatan kesehatan rutin warga</p>
+    </div>
+</div>
+
+<!-- Infrastruktur -->
+<div class="gallery-item" data-cat="infrastruktur" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/jalan.jpeg" alt="Pembangunan Jalan">
+    </div>
+    <div class="gallery-caption">
+        <h4>Pembangunan Jalan</h4>
+        <p>Perbaikan akses jalan desa 2024</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-cat="infrastruktur" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/balai.jpeg" alt="Balai Desa">
+    </div>
+    <div class="gallery-caption">
+        <h4>Balai Desa</h4>
+        <p>Gedung Balai Desa Ngawen</p>
+    </div>
+</div>
+
+<!-- Budaya -->
+<div class="gallery-item" data-cat="budaya" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/gotongroyong.jpeg" alt="Bersih Desa">
+    </div>
+    <div class="gallery-caption">
+        <h4>Bersih Desa</h4>
+        <p>Tradisi budaya tahunan warga</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-cat="budaya" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/hut.jpeg" alt="HUT Kemerdekaan">
+    </div>
+    <div class="gallery-caption">
+        <h4>HUT Kemerdekaan</h4>
+        <p>Peringatan 17 Agustus 2024</p>
+    </div>
+</div>
+
+<!-- Alam -->
+<div class="gallery-item" data-cat="alam" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/sawah.jpeg" alt="Sawah Desa">
+    </div>
+    <div class="gallery-caption">
+        <h4>Sawah Desa</h4>
+        <p>Hamparan sawah produktif warga</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-cat="alam" onclick="openLightbox(this)">
+    <div class="gallery-img">
+        <img src="assets/kebun.jpeg" alt="Kebun Warga">
+    </div>
+    <div class="gallery-caption">
+        <h4>Kebun Warga</h4>
+        <p>Pertanian organik desa Ngawen</p>
+    </div>
+</div>
+</div> <!-- galleryGrid -->
+</section>
+</div>
+
+<footer>
+  <strong>Desa Ngawen</strong> · Kec. Ngawen · Kab. Klaten · Jawa Tengah<br>
+  <span style="font-size:.72rem;opacity:.7">© 2026 Pemerintah Desa Ngawen. Hak Cipta Dilindungi.</span>
+</footer>
+
+<script src="script.js"></script>
+<script>
+
+  // Filter
+  document.getElementById('filterBar').addEventListener('click', e => {
+    if (!e.target.matches('.filter-btn')) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    const f = e.target.dataset.filter;
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
+    });
+  });
+
+  function openLightbox(el) {
+    const img = el.querySelector('.gallery-img');
+    const h4 = el.querySelector('h4');
+    const p = el.querySelector('p');
+    document.getElementById('lbImg').style.cssText = img.style.cssText + 'font-size:5rem;border-radius:16px;height:360px;display:flex;align-items:center;justify-content:center;';
+    document.getElementById('lbImg').textContent = img.textContent;
+    document.getElementById('lbTitle').textContent = h4.textContent;
+    document.getElementById('lbDesc').textContent = p.textContent;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open');
+  }
+</script>
+</body>
+</html>
